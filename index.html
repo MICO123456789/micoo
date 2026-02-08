@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ILOVEYOUBABY 💖</title>
+
+<style>
+* {
+  font-family: 'Comic Sans MS', cursive;
+  box-sizing: border-box;
+}
+
+/* Animated background */
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(-45deg, #ffe6ec, #ffd1dc, #fff0f5, #ffd6e8);
+  background-size: 400% 400%;
+  animation: bgMove 10s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 30px;
+  width: 380px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+  animation: pop 0.8s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+h1 { color: #ff4d6d; }
+p { color: #555; }
+
+/* Images */
+.main-img {
+  width: 160px;
+  margin: 15px auto;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Buttons */
+.buttons button {
+  padding: 12px 22px;
+  border-radius: 25px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 6px;
+  transition: 0.3s;
+}
+
+button:hover { transform: scale(1.1); }
+
+#yes { background: #4cd964; color: white; }
+#ofcourse { background: #ff85a2; color: white; }
+#hug { background: #ffd166; }
+#kiss { background: #cdb4db; }
+#seeher { background: #ffb703; }
+#together { background: #90dbf4; }
+
+#no {
+  background: #ff3b30;
+  color: white;
+  position: relative;
+}
+
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+  <h1>Hey Cutie! 💕</h1>
+
+  <img src="images/pic1.jpg" class="main-img">
+
+  <p>Will you be my Valentine, mahal? 💖</p>
+
+  <div class="buttons">
+    <button id="yes" onclick="showPic('pic2.gif')">Yes 💕</button>
+    <button id="ofcourse" onclick="showPic('pic2.gif')">Of course 🥰</button>
+    <button id="hug" onclick="showPic('pic3.gif')">Hug 🤗</button>
+    <button id="kiss" onclick="showPic('pic4.gif')">Kiss 😘</button>
+    <button id="seeher" onclick="showHerPics()">See Her 💖</button>
+    <button id="together" onclick="showTogether()">Us Together 💑</button>
+    <button id="no" onmouseover="runNo()">No 😝</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="page2">
+  <h1>YAY!!! 🎉💖</h1>
+  <img id="resultImg" class="main-img">
+  <p>
+    I love you so much, babyacel 💕
+  </p>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="audio/you-are-my-sunshine.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ---------- BASIC IMAGE SWITCH ----------
+function showPic(pic) {
+  showPage2();
+  clearInterval(slideInterval);
+  document.getElementById("resultImg").src = "images/" + pic;
+}
+
+// ---------- NO BUTTON RUNS ----------
+function runNo() {
+  const no = document.getElementById("no");
+  no.style.transform =
+    `translate(${Math.random()*300-150}px, ${Math.random()*300-150}px)`;
+}
+
+// ---------- SLIDESHOW CODE ----------
+const herPics = [
+  "pi1.jpg",
+  "p2.jpg",
+  "p3.jpg",
+  "p4.jpg",
+  "p5.jpg",
+  "p6.jpg",
+  "p7.jpg"
+];
+
+let picIndex = 0;
+let slideInterval = null;
+
+function showHerPics() {
+  showPage2();
+  clearInterval(slideInterval);
+
+  document.getElementById("resultImg").src = "images/" + herPics[picIndex];
+
+  slideInterval = setInterval(() => {
+    picIndex = (picIndex + 1) % herPics.length;
+    document.getElementById("resultImg").src =
+      "images/" + herPics[picIndex];
+  }, 2000);
+}
+
+// ---------- TOGETHER PHOTO ----------
+function showTogether() {
+  showPage2();
+  clearInterval(slideInterval);
+  document.getElementById("resultImg").src = "images/t1.jpg";
+}
+
+// ---------- PAGE SWITCH ----------
+function showPage2() {
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+  document.getElementById("music").play();
+}
+
+// ---------- FLOATING HEARTS ----------
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💖";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = Math.random() * 25 + 10 + "px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 250);
+</script>
+
+</body>
+</html>
